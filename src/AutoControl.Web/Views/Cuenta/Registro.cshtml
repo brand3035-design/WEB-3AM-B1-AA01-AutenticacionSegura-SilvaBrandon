@@ -1,0 +1,39 @@
+@model RegistroViewModel
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+<div class="card auth-card shadow-sm">
+    <div class="card-header"><h1 class="h5 mb-0"><i class="bi bi-person-plus"></i> Crear cuenta</h1></div>
+    <div class="card-body">
+        <form asp-action="Registro" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="NombreCompleto" class="form-label"></label>
+                <input asp-for="NombreCompleto" class="form-control" autocomplete="name" />
+                <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label"></label>
+                <input asp-for="Correo" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Correo" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Contrasena" class="form-label"></label>
+                <input asp-for="Contrasena" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Contrasena" class="text-danger small"></span>
+                <div class="form-text">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ConfirmarContrasena" class="form-label"></label>
+                <input asp-for="ConfirmarContrasena" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmarContrasena" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+        </form>
+        <p class="text-center small mt-3 mb-0">¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión</a></p>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

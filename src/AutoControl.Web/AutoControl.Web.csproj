@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    CAPA DE PRESENTACIÓN (ASP.NET Core MVC)
+    Controllers delgados + Views Razor + ViewModels con validaciones.
+    Los controladores NO contienen reglas de negocio ni consultas a la base:
+    todo lo delegan a los servicios de AutoControl.Negocio.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Identificador de User Secrets: los secretos se guardan FUERA del repositorio,
+         en %APPDATA%\Microsoft\UserSecrets\<este-id>\secrets.json -->
+    <UserSecretsId>aa01-autenticacion-segura-autocontrol360</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Necesario para Add-Migration / Update-Database / Script-Migration -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoControl.Datos\AutoControl.Datos.csproj" />
+    <ProjectReference Include="..\AutoControl.Negocio\AutoControl.Negocio.csproj" />
+    <ProjectReference Include="..\AutoControl.Infraestructura\AutoControl.Infraestructura.csproj" />
+  </ItemGroup>
+
+</Project>

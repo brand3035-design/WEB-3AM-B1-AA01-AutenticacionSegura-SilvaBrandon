@@ -1,0 +1,90 @@
+@model AdminUsuariosViewModel
+@{
+    ViewData["Title"] = "Administración de usuarios";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-shield-lock text-warning"></i> Usuarios</h1>
+    <span class="badge bg-secondary">@Model.Usuarios.Count usuarios</span>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Registro</th>
+                    <th style="min-width:230px">Rol</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var u in Model.Usuarios)
+            {
+                var esYo = u.Id == Model.IdUsuarioActual;
+                <tr class="@(u.Habilitado ? "" : "table-secondary")">
+                    <td>
+                        @u.NombreCompleto
+                        @if (esYo) { <span class="badge bg-info text-dark ms-1">Tú</span> }
+                    </td>
+                    <td class="small">@u.Correo</td>
+                    <td class="small">@u.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <form asp-action="CambiarRol" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <select name="rol" class="form-select form-select-sm">
+                                @foreach (var rol in Roles.Todos)
+                                {
+                                    if (rol == u.Rol)
+                                    {
+                                        <option value="@rol" selected>@rol</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@rol">@rol</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline-primary" title="Guardar rol"><i class="bi bi-check2"></i></button>
+                        </form>
+                    </td>
+                    <td>
+                        @if (u.Habilitado)
+                        {
+                            <span class="badge bg-success">Habilitada</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Deshabilitada</span>
+                        }
+                        @if (u.BloqueadoTemporalmente)
+                        {
+                            <span class="badge bg-danger" title="Bloqueo temporal por intentos fallidos">Bloqueada</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <form asp-action="CambiarEstado" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@u.Id" />
+                            <input type="hidden" name="habilitar" value="@(u.Habilitado ? "false" : "true")" />
+                            @if (u.Habilitado)
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-danger" disabled="@esYo">Deshabilitar</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-sm btn-outline-success">Habilitar</button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="small text-muted mt-3">
+    Reglas: el registro público siempre asigna el rol Cliente; no se puede quitar el rol ni deshabilitar al último administrador activo;
+    un administrador no puede deshabilitar su propia cuenta. Los cambios se aplican en la siguiente petición del usuario afectado.
+</p>

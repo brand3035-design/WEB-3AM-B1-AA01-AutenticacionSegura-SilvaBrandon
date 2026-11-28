@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    CAPA DE NEGOCIO
+    Responsabilidad: reglas de registro, autenticación, recuperación de cuenta,
+    gestión de perfil, administración de usuarios/roles y solicitud de envío
+    de correo a través de la interfaz IEmailService.
+    No conoce controladores ni vistas; no conoce SMTP.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoControl.Datos\AutoControl.Datos.csproj" />
+  </ItemGroup>
+
+</Project>

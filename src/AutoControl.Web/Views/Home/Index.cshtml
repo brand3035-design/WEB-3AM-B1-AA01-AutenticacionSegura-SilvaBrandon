@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+<section class="hero p-5 mb-4 shadow-sm">
+    <h1 class="display-6 fw-semibold">AutoControl 360</h1>
+    <p class="lead mb-4">Acceso seguro al sistema del taller: registro, inicio de sesión, recuperación de cuenta por correo y control de permisos por rol.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-light btn-lg" asp-controller="AreaPersonal" asp-action="Index">Ir a mi área personal</a>
+    }
+    else
+    {
+        <a class="btn btn-light btn-lg me-2" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a>
+    }
+</section>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+            <i class="bi bi-shield-lock feature-icon"></i>
+            <h2 class="h6 mt-2">Contraseñas protegidas</h2>
+            <p class="small text-muted mb-0">Se guardan como hash PBKDF2 con sal (ASP.NET Core Identity). Nunca en texto legible.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+            <i class="bi bi-envelope-at feature-icon"></i>
+            <h2 class="h6 mt-2">Recuperación por correo</h2>
+            <p class="small text-muted mb-0">Enlace real con token de un solo uso que vence en 30 minutos.</p>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+            <i class="bi bi-people feature-icon"></i>
+            <h2 class="h6 mt-2">Roles y permisos</h2>
+            <p class="small text-muted mb-0">Cliente y Administrador, validados en el servidor con [Authorize].</p>
+        </div></div>
+    </div>
+</div>

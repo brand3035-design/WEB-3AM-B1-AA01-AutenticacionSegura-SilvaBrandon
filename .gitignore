@@ -1,0 +1,26 @@
+# --- Compilación de .NET ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+*.rsuser
+TestResults/
+publish/
+
+# --- Secretos: NUNCA al repositorio ---
+secrets.json
+*.env
+.env*
+appsettings.*.Local.json
+appsettings.Production.json
+*.pfx
+*.p12
+
+# --- Sistema operativo ---
+Thumbs.db
+.DS_Store

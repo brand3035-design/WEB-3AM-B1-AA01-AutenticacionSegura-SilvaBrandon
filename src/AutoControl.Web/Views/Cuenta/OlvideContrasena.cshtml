@@ -1,0 +1,22 @@
+@model OlvideContrasenaViewModel
+@{
+    ViewData["Title"] = "Recuperar contraseña";
+}
+<div class="card auth-card shadow-sm">
+    <div class="card-header"><h1 class="h5 mb-0"><i class="bi bi-envelope-paper"></i> Recuperar contraseña</h1></div>
+    <div class="card-body">
+        <p class="text-muted small">Escribe el correo con el que te registraste. Te enviaremos un enlace para crear una nueva contraseña.</p>
+        <form asp-action="OlvideContrasena" method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label"></label>
+                <input asp-for="Correo" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Correo" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Enviar enlace</button>
+        </form>
+        <p class="text-center small mt-3 mb-0"><a asp-action="Login">Volver a iniciar sesión</a></p>
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

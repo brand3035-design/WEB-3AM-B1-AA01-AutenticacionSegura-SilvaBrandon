@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    INFRAESTRUCTURA DE CORREO
+    Implementa IEmailService (definida en Negocio) enviando correos reales por SMTP
+    con MailKit. Las credenciales se leen de User Secrets / variables de entorno.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoControl.Negocio\AutoControl.Negocio.csproj" />
+  </ItemGroup>
+
+</Project>

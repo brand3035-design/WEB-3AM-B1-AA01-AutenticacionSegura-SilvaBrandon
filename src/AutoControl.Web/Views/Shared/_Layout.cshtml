@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AutoControl 360</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-gear-wide-connected text-primary"></i> AutoControl 360
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="AreaPersonal" asp-action="Index">Área personal</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Perfil" asp-action="Index">Mi perfil</a></li>
+                        @* Solo es una ayuda visual: la seguridad real está en [Authorize(Roles)] del controlador *@
+                        @if (User.IsInRole(Roles.Administrador))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index"><i class="bi bi-shield-lock"></i> Administración</a></li>
+                        }
+                    }
+                </ul>
+                <ul class="navbar-nav align-items-lg-center">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item me-lg-3">
+                            <span class="navbar-text small">
+                                <i class="bi bi-person-circle"></i> @User.Identity?.Name
+                                <span class="badge bg-@(User.IsInRole(Roles.Administrador) ? "warning text-dark" : "secondary") ms-1">
+                                    @(User.IsInRole(Roles.Administrador) ? Roles.Administrador : Roles.Cliente)
+                                </span>
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            @* Logout por POST con token antiforgery (un GET podría dispararse desde otro sitio) *@
+                            <form asp-controller="Cuenta" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Cuenta" asp-action="Login">Iniciar sesión</a></li>
+                        <li class="nav-item"><a class="btn btn-primary btn-sm ms-lg-2" asp-controller="Cuenta" asp-action="Registro">Crear cuenta</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 flex-grow-1">
+        <partial name="_Mensajes" />
+        @RenderBody()
+    </main>
+
+    <footer class="border-top py-3 text-muted small bg-light">
+        <div class="container d-flex justify-content-between flex-wrap">
+            <span>&copy; @DateTime.Now.Year AutoControl 360 · Módulo de autenticación segura (AA01)</span>
+            <span>Programación Web I · Instituto Superior Tecnológico Cordillera</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
